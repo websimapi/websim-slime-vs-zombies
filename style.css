@@ -1,0 +1,236 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Press Start 2P', monospace, 'Arial', sans-serif;
+    image-rendering: pixelated;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    image-rendering: pixelated;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    border: 4px solid #00aa00;
+}
+
+#game-canvas {
+    background-color: #222;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAFyGlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDAgNzkuMTYwNDUxLCAyMDE3LzA1LzA2LTAxOjA4OjIxICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOCAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjIwMTktMDItMTlUMTU6MDM6NDQtMDg6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDE5LTAyLTE5VDE1OjA0OjQzLTA4OjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDE5LTAyLTE5VDE1OjA0OjQzLTA4OjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOmRjMGRlYzE1LWIxNDMtNGZkZC05ZWY0LTNjZWRmMWMxMGYzZSIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOjkzZjBkZGQwLTE0NzctNjU0YS05OTQ0LWVhOGRlMzQwNmE2NCIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjNlYWMyMDU0LWZlMDgtNDVkNi04OWQwLTViNTdiODQ2YjJlYiI+IDx4bXBNTTpIaXN0b3J5PiA8cmRmOlNlcT4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNyZWF0ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6M2VhYzIwNTQtZmUwOC00NWQ2LTg5ZDAtNWI1N2I4NDZiMmViIiBzdEV2dDp3aGVuPSIyMDE5LTAyLTE5VDE1OjAzOjQ0LTA4OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOCAoTWFjaW50b3NoKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6ZGMwZGVjMTUtYjE0My00ZmRkLTllZjQtM2NlZGYxYzEwZjNlIiBzdEV2dDp3aGVuPSIyMDE5LTAyLTE5VDE1OjA0OjQzLTA4OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOCAoTWFjaW50b3NoKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz6W8wHxAAABuElEQVRYw+2XP0vDQBjGnyZNSwe3VrC42MXRRRcXcXBwEVwUv4WLo4P4Ffwfh0IHh4JQcOlmBwdBpJvQpZDw6HtwV5I0MaI2DuFtuLvcPb/7PXnvglKKEEsYaNkY7IfMrTZcVU6kTeucZ9kYTAPdQgHOI6FUzAC+BF5XkkC9D7umvjE2g6pUQVXGMawEfvzEYGPhCk0bznrr4bxkbW4B6rUAvnL4LrxuS3j35fCRhfMmCO/C/y5Av2Fg2HWvWbWBnBSuJnA5L1zbE+IWMO0AbUGK0BnQ5ZkYUKs2VCpGz4AizGcF0RnQf1q5Xk/cZNjlWsqzxGYhj3qr2YeLItyZNxlJUq4Z5ZoBkTMA30Vml5EX8B8IfLr1AjLywvhcZGXBTFBppFpWrsbQsOE0XNYLCJfFBQQIKi6gBDBxAbMASguYJkBrAZMCaC9gXIAWAQ8F0CbgPoB2AXcBMYmQJkJ9ElIPJD8RUi9mbSSVG01nRWHnogvFkxcg0ZrQY1KaVBq8mzb0vJi0qvRZVt6DSmMwlWZPP8O2HtT/G7A9ifhFPDqJkPGrRP1xGvG7jEiARMRnIQn4Agjfr4u07l3mAAAAAElFTkSuQmCC');
+    background-repeat: repeat;
+}
+
+#ui {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: #00ff00;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 1);
+    font-family: 'Press Start 2P', monospace;
+}
+
+#health, #score {
+    margin-bottom: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 8px;
+    border: 2px solid #00aa00;
+}
+
+#day-counter {
+    margin-bottom: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 8px;
+    border: 2px solid #00aa00;
+}
+
+#weapon-info {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    color: #00ff00;
+    font-size: 14px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 1);
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 8px;
+    border: 2px solid #00aa00;
+}
+
+.day-night-indicator {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #ffffff;
+    font-size: 14px;
+    padding: 8px;
+    border: 2px solid #00aa00;
+    background-color: rgba(0, 0, 0, 0.5);
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 1);
+}
+
+#menu, #character-select {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.menu-title {
+    color: #00ff00;
+    font-size: 48px;
+    margin-bottom: 50px;
+    text-shadow: 0 0 10px #00ff00;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.menu-button {
+    background: linear-gradient(to bottom, #004400, #001100);
+    color: #00ff00;
+    border: 3px solid #00ff00;
+    border-radius: 10px;
+    padding: 15px 30px;
+    margin: 10px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    cursor: pointer;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-button:hover {
+    background: linear-gradient(to bottom, #008800, #006600);
+    color: #ffffff;
+    transform: scale(1.05);
+    text-shadow: 0 0 5px #ffffff;
+}
+
+.menu-button:active {
+    transform: scale(0.95);
+    background: linear-gradient(to bottom, #006600, #004400);
+}
+
+.character-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+    max-width: 800px;
+}
+
+.character-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: rgba(0, 20, 0, 0.7);
+    border: 2px solid transparent;
+    box-shadow: 0 0 15px rgba(0, 50, 0, 0.5);
+}
+
+.character-option:hover {
+    transform: scale(1.1);
+    background-color: rgba(0, 68, 0, 0.7);
+    border: 2px solid #00ff00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+.character-image {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 5px rgba(0, 255, 0, 0.5));
+}
+
+.character-name {
+    color: #00ff00;
+    font-size: 16px;
+    margin-bottom: 5px;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.character-description {
+    color: #aaffaa;
+    font-size: 12px;
+    text-align: center;
+    width: 200px;
+}
+
+.selected {
+    outline: 4px solid #00ff00;
+    outline-offset: 5px;
+    background-color: rgba(0, 50, 0, 0.8);
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
+}
+
+.action-button {
+    background: linear-gradient(to bottom, #004400, #001100);
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin-top: 10px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.action-button:hover {
+    background: linear-gradient(to bottom, #008800, #006600);
+    transform: scale(1.05);
+}
+
+.back-button {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: linear-gradient(to bottom, #004400, #001100);
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+    transition: all 0.2s;
+}
+
+.back-button:hover {
+    background: linear-gradient(to bottom, #008800, #006600);
+    transform: scale(1.05);
+}
